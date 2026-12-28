@@ -1,0 +1,13 @@
+services:
+  localstack:
+    container_name: localstack-lab
+    image: localstack/localstack-pro
+    ports:
+      - "127.0.0.1:4566:4566"            # Единый API-шлюз AWS
+      - "127.0.0.1:4510-4559:4510-4559"  # Порты для сервисов
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN}
+      - DEBUG=0
+    volumes:
+      - "./localstack_data:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"

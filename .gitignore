@@ -1,0 +1,10 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+localstack_data/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
