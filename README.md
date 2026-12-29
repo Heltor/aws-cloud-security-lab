@@ -1,3 +1,5 @@
+[![Cloud IaC DevSecOps Pipeline](https://github.com/Heltor/aws-cloud-security-lab/actions/workflows/devsecops-iac.yml/badge.svg)](https://github.com/Heltor/aws-cloud-security-lab/actions/workflows/devsecops-iac.yml)
+
 # AWS Cloud DevSecOps & Penetration Testing Lab (Purple Team)
 
 Учебный полигон и портфолио-проект полного цикла обеспечения безопасности облачной инфраструктуры (Infrastructure as Code + Cloud Penetration Testing + Remediation) на базе **LocalStack**, **Terraform** и **GitHub Actions**.
