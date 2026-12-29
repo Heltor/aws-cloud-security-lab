@@ -16,7 +16,8 @@ resource "aws_s3_bucket_public_access_block" "open_access" {
 resource "aws_s3_object" "secrets" {
   bucket  = aws_s3_bucket.internal_docs.id
   key     = "prod-config.env"
-  content = "AWS_SECRET_KEY=AKIAIOSFODNN7EXAMPLE\nDB_PASSWORD=P@ssw0rd123!"
+  content = "AWS_SECRET_KEY=AKIA9999FAKEKEY77777
+AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYFAKEKEY123\nDB_PASSWORD=P@ssw0rd123!"
 }
 
 # Уязвимость 3: Нарушение принципа наименьших привилегий (AdministratorAccess)
