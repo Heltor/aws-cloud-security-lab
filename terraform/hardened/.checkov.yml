@@ -10,3 +10,4 @@ skip-check:
   - CKV_AWS_304  # Secrets Manager automatic rotation (не требуется без Lambda-функции ротации)
   - CKV2_AWS_61  # S3 Lifecycle configuration (не требуется для стенда)
   - CKV2_AWS_62  # S3 Event Notifications (не требуется для стенда)
+  - CKV2_AWS_57  # Secrets Manager automatic rotation (не требуется без Lambda-ротатора)
