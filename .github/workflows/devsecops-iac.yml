@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -30,10 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Scan Vulnerable Infrastructure (Expected Fails)
-        uses: bridgecrewio/checkov-action@master
+        uses: bridgecrewio/checkov-action@v3
         continue-on-error: true # Демонстрируем найденные мисконфигурации в vulnerable/
         with:
           directory: terraform/vulnerable
@@ -42,7 +42,7 @@ jobs:
           soft_fail: false
 
       - name: Scan Hardened Infrastructure (Strict Gate)
-        uses: bridgecrewio/checkov-action@master
+        uses: bridgecrewio/checkov-action@v3
         with:
           directory: terraform/hardened
           framework: terraform
