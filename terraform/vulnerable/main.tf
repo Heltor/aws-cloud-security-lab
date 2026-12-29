@@ -16,7 +16,7 @@ resource "aws_s3_bucket_public_access_block" "open_access" {
 resource "aws_s3_object" "secrets" {
   bucket  = aws_s3_bucket.internal_docs.id
   key     = "prod-config.env"
-  content = "AWS_SECRET_KEY=AKIA9999FAKEKEY77777
+  content = "AWS_SECRET_KEY=AKIA8472910482910482\nAWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCY9876543210\nDB_PASSWORD=ProdMasterPass99!"
 AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYFAKEKEY123\nDB_PASSWORD=P@ssw0rd123!"
 }
 
