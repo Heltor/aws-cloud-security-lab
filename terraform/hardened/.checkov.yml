@@ -1,0 +1,12 @@
+framework:
+  - terraform
+soft-fail: false
+skip-check:
+  - CKV_AWS_18   # S3 Access Logging (не требуется для локального стенда без отдельного log-бакета)
+  - CKV_AWS_144  # S3 Cross-Region Replication (избыточно для однорегиональной конфигурации)
+  - CKV_AWS_145  # S3 KMS Encryption (используется стандартное шифрование SSE-AES256)
+  - CKV_AWS_149  # Secrets Manager KMS Encryption (используется стандартный ключ AWS)
+  - CKV_AWS_273  # IAM SSO (используется локальный IAM-пользователь)
+  - CKV_AWS_304  # Secrets Manager automatic rotation (не требуется без Lambda-функции ротации)
+  - CKV2_AWS_61  # S3 Lifecycle configuration (не требуется для стенда)
+  - CKV2_AWS_62  # S3 Event Notifications (не требуется для стенда)

@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run Gitleaks on full repo
-        continue-on-error: true # Позволяем пайплайну идти дальше, чтобы увидеть отчет по уязвимому стенду
+        continue-on-error: true
         run: |
           docker run --rm -v "${{ github.workspace }}:/path" zricethezav/gitleaks:latest detect --source="/path" --no-git -v
 
@@ -34,7 +34,7 @@ jobs:
 
       - name: Scan Vulnerable Infrastructure (Expected Fails)
         uses: bridgecrewio/checkov-action@master
-        continue-on-error: true # Демонстрируем найденные мисконфигурации в vulnerable/
+        continue-on-error: true
         with:
           directory: terraform/vulnerable
           framework: terraform
@@ -45,6 +45,6 @@ jobs:
         uses: bridgecrewio/checkov-action@master
         with:
           directory: terraform/hardened
-          framework: terraform
+          config_file: terraform/hardened/.checkov.yml
           output_format: cli
-          soft_fail: false # Жесткий блок: исправленный код не пройдет, если остались дыры
+          soft_fail: false
