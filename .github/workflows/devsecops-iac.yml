@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Scan Vulnerable Infrastructure (Expected Fails)
-        uses: bridgecrewio/checkov-action@v3
+        uses: bridgecrewio/checkov-action@master
         continue-on-error: true # Демонстрируем найденные мисконфигурации в vulnerable/
         with:
           directory: terraform/vulnerable
@@ -42,7 +42,7 @@ jobs:
           soft_fail: false
 
       - name: Scan Hardened Infrastructure (Strict Gate)
-        uses: bridgecrewio/checkov-action@v3
+        uses: bridgecrewio/checkov-action@master
         with:
           directory: terraform/hardened
           framework: terraform
